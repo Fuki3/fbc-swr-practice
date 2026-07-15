@@ -11,6 +11,12 @@ const fetcher = async (url) => {
 };
 
 function App() {
+  const { error, isLoading } = useSWR(url, fetcher, {
+    revalidateOnMount: true,
+  });
+
+  if (error) return <div>Failed to load.</div>;
+  if (isLoading) return <div>Loading...</div>;
   return <p>Status : ok</p>;
 }
 
